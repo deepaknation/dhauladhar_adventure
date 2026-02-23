@@ -26,16 +26,16 @@ const BookingModal = ({ isOpen, onClose }) => {
         setIsSubmitting(true);
 
         // Message Formatting
-        const message = `*New Booking Request!* 🚀%0A%0A` +
-            `👤 *Name:* ${formData.name}%0A` +
-            `📞 *Phone:* ${formData.phone}%0A` +
-            `📅 *Date:* ${formData.date}%0A` +
-            `👥 *Guests:* ${formData.guests}%0A` +
-            `🪂 *Activity:* ${formData.activity}%0A` +
-            `🎟️ *Coupon:* ${formData.coupon || 'N/A'}%0A%0A` +
-            `Please confirm availability.`;
+        const message = `New Booking Request%0A%0A` +
+            `Name: ${formData.name}%0A` +
+            `Phone: ${formData.phone}%0A` +
+            `Date: ${formData.date}%0A` +
+            `Guests: ${formData.guests}%0A` +
+            `Activity: ${formData.activity}%0A` +
+            `${formData.coupon ? `Coupon: ${formData.coupon}%0A` : ''}` +
+            `%0APlease confirm availability.`;
 
-        const phoneNumber = "916230044384";
+        const phoneNumber = "917832067058";
 
         // 2 Second Delay for Animation effect
         setTimeout(() => {
@@ -50,7 +50,7 @@ const BookingModal = ({ isOpen, onClose }) => {
     return (
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4">
 
                     {/* Backdrop with Blur */}
                     <motion.div
@@ -67,14 +67,14 @@ const BookingModal = ({ isOpen, onClose }) => {
                         animate={{ scale: 1, opacity: 1, y: 0 }}
                         exit={{ scale: 0.9, opacity: 0, y: 20 }}
                         transition={{ type: "spring", duration: 0.5 }}
-                        className="relative bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden ring-1 ring-white/20"
+                        className="relative bg-white rounded-3xl shadow-2xl w-full max-w-md max-h-[92vh] flex flex-col overflow-hidden ring-1 ring-white/20"
                     >
 
                         {/* CONDITIONAL RENDERING: Form vs Success State */}
                         {!isSubmitting ? (
                             <>
                                 {/* Header */}
-                                <div className="bg-gradient-to-r from-sky-500 to-blue-600 p-6 pt-8 text-white relative overflow-hidden">
+                                <div className="bg-gradient-to-r from-sky-500 to-blue-600 p-5 pt-6 text-white relative overflow-hidden flex-shrink-0">
                                     {/* Abstract Circle */}
                                     <div className="absolute -right-10 -top-10 w-32 h-32 bg-white/20 rounded-full blur-2xl" />
 
@@ -98,7 +98,7 @@ const BookingModal = ({ isOpen, onClose }) => {
                                 </div>
 
                                 {/* Form */}
-                                <form onSubmit={handleSubmit} className="p-6 space-y-5">
+                                <form onSubmit={handleSubmit} className="p-5 space-y-4 overflow-y-auto flex-1">
 
                                     {/* Name */}
                                     <div className="group">

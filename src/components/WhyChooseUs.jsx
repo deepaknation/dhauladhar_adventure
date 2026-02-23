@@ -113,9 +113,9 @@ const WhyChooseUs = () => {
                             className="relative z-10 w-full h-[500px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white"
                         >
                             <img
-                                src="https://parabooking.com/wp-content/uploads/2025/04/2025-mirunalini-classic-1-1024x683.jpg"
-                                alt="Paragliding Happy Face"
-                                className="object-cover w-full h-full transform hover:scale-110 transition-transform duration-1000"
+                                src="/surender%20singh.jpeg"
+                                alt="Surender Singh - Founder & Chief Pilot"
+                                className="object-cover object-top w-full h-full transform hover:scale-110 transition-transform duration-1000"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                         </motion.div>

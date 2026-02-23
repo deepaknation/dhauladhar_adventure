@@ -73,7 +73,7 @@ const Navbar = ({ onBookClick }) => {
         { name: 'Home', to: '/', icon: <Home size={20} />, desc: 'Start here' },
         { name: 'Adventures', to: '/adventures', icon: <Mountain size={20} />, desc: 'Fly high in Bir' },
         { name: 'Stays', to: '/stays', icon: <BedDouble size={20} />, desc: 'Cozy hostels & hotels' },
-        { name: 'Local Guide', to: '/guide', icon: <MapPin size={20} />, desc: 'Hidden waterfalls' },
+        { name: 'Local Pilot', to: '/guide', icon: <MapPin size={20} />, desc: 'Meet our pilots' },
         { name: 'Plan Trip', to: '/plan-trip', icon: <MapPin size={20} />, desc: 'Budget Calculator' },
     ];
 
@@ -118,8 +118,14 @@ const Navbar = ({ onBookClick }) => {
 
                         {/* --- LOGO --- */}
                         <div className="flex-shrink-0 z-50 relative">
-                            <Link to="/" className={`text-2xl font-black tracking-tighter transition-colors duration-300 ${isOpen ? 'text-slate-900' : textColor}`}>
-                                Local<span className="text-sky-500">Bir.</span>
+                            <Link to="/">
+                                <div className={`transition-all duration-300 ${isTransparent && !isOpen ? 'bg-white/90 rounded-xl px-2 py-1' : ''}`}>
+                                    <img
+                                        src="/logo.png"
+                                        alt="Localbir Logo"
+                                        className="h-10 w-auto"
+                                    />
+                                </div>
                             </Link>
                         </div>
 

@@ -1,39 +1,52 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Compass, Camera, Coffee, Star, ShieldCheck, Heart } from 'lucide-react';
-
-// Imports removed
-// import abhiImg from '../assets/abhi.png';
-// import deepakImg from '../assets/deepak.jpg';
+import { Star, ShieldCheck, Heart, Wind, Award, Plane } from 'lucide-react';
 
 const LocalGuide = () => {
-    const guides = [
+    const pilots = [
         {
-            name: "Deepak",
-            role: "Senior Local Guide",
-            exp: "8+ Years Experience",
-            desc: "Born and raised here. He knows every hidden trail and the best sunset spots that no tourist map will show.",
-            image: "/deepak.jpg",
-            specialty: "Hidden Trails",
-            color: "bg-orange-500"
+            name: "Surender Singh",
+            role: "Founder & Chief Pilot",
+            exp: "16 Years Experience",
+            desc: "The visionary behind Localbir. With 16 years of mastery in the skies over Bir Billing, Surender has trained dozens of pilots and led thousands of safe tandem flights.",
+            image: "/surender%20singh.jpeg",
+            specialty: "Founder",
+            color: "bg-purple-600",
+            flights: "4500+ Flights",
+            position: "object-top"
         },
         {
-            name: "Abhi",
-            role: "Adventure Expert",
-            exp: "4+ Years Experience",
-            desc: "A true local who knows the valley like the back of his hand. From best cafes to secret waterfalls, he's your guy.",
-            image: "/abhi_new.jpg",
-            specialty: "Local Secrets",
-            color: "bg-emerald-500"
+            name: "Sahib Singh",
+            role: "Senior Paragliding Pilot",
+            exp: "16 Years Experience",
+            desc: "A veteran of the Bir Billing skies with an exceptional safety record. Sahib's expertise and steady hands make him one of the most trusted pilots in the valley.",
+            image: "/sahib%20singh.jpeg",
+            specialty: "Senior Pilot",
+            color: "bg-orange-500",
+            flights: "4000+ Flights",
+            position: "object-center"
         },
         {
-            name: "Aman",
-            role: "Culture & Trek Guide",
-            exp: "5 Years Experience",
-            desc: "Passionate about local culture. He will take you to authentic village homes and share stories of Bir.",
-            image: "/aman_new.jpg",
-            specialty: "Village Walks",
-            color: "bg-sky-500"
+            name: "Shani Kumar",
+            role: "Certified Paragliding Pilot",
+            exp: "10 Years Experience",
+            desc: "A skilled and agile pilot known for smooth landings and breathtaking routes. Shani ensures every passenger experiences the best of Bir Billing from the air.",
+            image: "/shani%20kumar.JPG",
+            specialty: "Scenic Routes",
+            color: "bg-emerald-500",
+            flights: "2800+ Flights",
+            position: "object-center"
+        },
+        {
+            name: "Shannu Thakur",
+            role: "Adventure Pilot",
+            exp: "11 Years Experience",
+            desc: "Passionate about high-altitude flights and aerial photography spots. Shannu brings energy and confidence to every flight, making it an unforgettable adventure.",
+            image: "/shannu%20thakur.jpeg",
+            specialty: "High Altitude",
+            color: "bg-sky-500",
+            flights: "3000+ Flights",
+            position: "object-center"
         }
     ];
 
@@ -53,7 +66,7 @@ const LocalGuide = () => {
                         viewport={{ once: true }}
                         className="text-sky-500 font-bold tracking-wider uppercase text-sm"
                     >
-                        Experts You Can Trust
+                        Certified & Trusted
                     </motion.span>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
@@ -62,7 +75,7 @@ const LocalGuide = () => {
                         transition={{ delay: 0.1 }}
                         className="text-4xl md:text-5xl font-black text-slate-900 mt-2 mb-4"
                     >
-                        Meet Your <span className="text-sky-500">Local Guides</span>
+                        Meet Your <span className="text-sky-500">Local Pilots</span>
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
@@ -71,12 +84,12 @@ const LocalGuide = () => {
                         transition={{ delay: 0.2 }}
                         className="text-slate-600 max-w-2xl mx-auto text-lg"
                     >
-                        Our team of certified professionals is here to ensure your safety and provide an unforgettable experience.
+                        Our HPCA-certified paragliding pilots have hundreds of flights each. Your safety and thrill are in the best hands.
                     </motion.p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {guides.map((guide, index) => (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {pilots.map((pilot, index) => (
                         <motion.div
                             key={index}
                             initial={{ opacity: 0, y: 30 }}
@@ -90,18 +103,19 @@ const LocalGuide = () => {
                             <div className="relative h-80 rounded-2xl overflow-hidden mb-6">
                                 <div className={`absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10`} />
                                 <img
-                                    src={guide.image}
-                                    alt={guide.name}
-                                    className={`w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ${guide.name === "Aman" ? "object-top" : "object-center"}`}
+                                    src={pilot.image}
+                                    alt={pilot.name}
+                                    className={`w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ${pilot.position}`}
                                 />
 
+
                                 <div className="absolute bottom-4 left-4 z-20">
-                                    <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold text-white mb-2 ${guide.color}`}>
-                                        {guide.specialty}
+                                    <div className={`inline-block px-3 py-1 rounded-full text-xs font-bold text-white mb-2 ${pilot.color}`}>
+                                        {pilot.specialty}
                                     </div>
-                                    <h3 className="text-2xl font-bold text-white mb-1">{guide.name}</h3>
+                                    <h3 className="text-2xl font-bold text-white mb-1">{pilot.name}</h3>
                                     <p className="text-white/80 text-sm font-medium flex items-center gap-1">
-                                        <Star size={14} className="fill-yellow-400 text-yellow-400" /> {guide.exp}
+                                        <Star size={14} className="fill-yellow-400 text-yellow-400" /> {pilot.exp}
                                     </p>
                                 </div>
                             </div>
@@ -111,16 +125,19 @@ const LocalGuide = () => {
                                 <div className="flex items-start justify-between mb-3">
                                     <div>
                                         <h4 className="font-bold text-slate-800 text-sm uppercase tracking-wide flex items-center gap-2">
-                                            <ShieldCheck size={16} className="text-sky-500" /> {guide.role}
+                                            <ShieldCheck size={16} className="text-sky-500" /> {pilot.role}
                                         </h4>
+                                        <p className="text-xs text-slate-400 font-medium flex items-center gap-1 mt-1">
+                                            <Plane size={12} className="text-sky-400" /> {pilot.flights}
+                                        </p>
                                     </div>
                                 </div>
                                 <p className="text-slate-500 text-sm leading-relaxed mb-4">
-                                    {guide.desc}
+                                    {pilot.desc}
                                 </p>
 
                                 <button className="w-full py-3 rounded-xl bg-slate-50 text-slate-700 font-bold text-sm hover:bg-sky-50 hover:text-sky-600 transition-colors flex items-center justify-center gap-2 group-hover:shadow-md">
-                                    Book with {guide.name} <Heart size={16} className="group-hover:fill-sky-500 group-hover:text-sky-500 transition-colors" />
+                                    Fly with {pilot.name} <Wind size={16} className="group-hover:text-sky-500 transition-colors" />
                                 </button>
                             </div>
 
